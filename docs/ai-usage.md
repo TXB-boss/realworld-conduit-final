@@ -110,3 +110,21 @@ gradle-wrapper.jar通常被.gitignore忽略，后续注意提交wrapper文件到
 
 ---
 
+## 第7条记录
+
+[类型] fix
+[任务描述]
+集成官网CSS样式文件，修复前端用户认证状态更新问题：登录后导航栏不显示用户名、退出登录后导航栏状态不更新
+[实现思路]
+首先替换style.css为官网完整样式文件，然后重构状态管理机制：在App.vue中直接使用ref管理状态，用provide/inject共享给子组件，确保登录和退出时状态正确响应式更新
+[AI参与情况]
+使用Trae AI完成，核心Prompt：集成官网CSS+修复登录/退出状态更新问题
+[Prompt演化过程]
+初始Prompt：集成官网CSS / 修改后Prompt：集成官网CSS+修复退出登录状态不更新+重构状态管理 / 修改原因：用户反馈退出登录后页面显示不正确，且登录后导航栏状态也有问题，需要完整的状态管理重构
+[AI输出处理]
+直接使用，替换style.css为官网完整CSS，重构App.vue状态管理，更新Login/Register/Settings使用inject，将isLoggedIn从computed改为独立ref显式更新
+[问题与反思]
+状态管理重构成功！使用provide/inject替代store方案，避免了响应式失效问题，登录和退出功能现在完全正常
+
+---
+
