@@ -4,127 +4,182 @@
 
 ## 第1条记录
 
-[类型] docs
-[任务描述]
+**类型**: docs
+
+**任务描述**:
 初始化Git仓库，绑定7段提交模板，读取RealWorld官方规范与项目分析文档，创建标准目录
-[实现思路]
+
+**实现思路**:
 先对齐官方规范与项目分析，再按课程要求固定提交格式，保证后续开发全程合规
-[AI参与情况]
+
+**AI参与情况**:
 使用Trae AI完成初始化，核心Prompt：全局初始化+绑定7段模板+读取2个规范文件
-[Prompt演化过程]
-初始Prompt：初始化Git / 修改后Prompt：读取2个规范文件+绑定7段模板+创建标准目录 / 修改原因：一开始只想着简单初始化Git，但考虑到RealWorld项目需要完整记录AI使用过程和规范提交格式，所以需要先读取规范文档，确保后续开发流程正确
-[AI输出处理]
+
+**Prompt演化过程**:
+- 初始Prompt：初始化Git
+- 修改后Prompt：读取2个规范文件+绑定7段模板+创建标准目录
+- 修改原因：一开始只想着简单初始化Git，但考虑到RealWorld项目需要完整记录AI使用过程和规范提交格式，所以需要先读取规范文档，确保后续开发流程正确
+
+**AI输出处理**:
 直接使用，补充.gitignore过滤node_modules、target、.idea、.gradle
-[问题与反思]
+
+**问题与反思**:
 无
 
 ---
 
 ## 第2条记录
 
-[类型] feat
-[任务描述]
+**类型**: feat
+
+**任务描述**:
 初始化Spring Boot 2.6.7项目，配置Gradle 7.4.1，添加Spring Web、Spring Data JPA、Spring Security、H2 Database、Lombok、jjwt 0.11.4依赖，配置application.yaml（端口8082、上下文/api、H2 Console、JWT密钥），创建BaseEntity、exception包、security包骨架、domain目录结构
-[实现思路]
+
+**实现思路**:
 严格对齐project-analysis.md中的技术栈和目录结构，确保符合RealWorld官方API规范，创建完整的项目骨架和配置
-[AI参与情况]
+
+**AI参与情况**:
 使用Trae AI完成后端初始化，核心Prompt：初始化Spring Boot项目+配置+创建骨架
-[Prompt演化过程]
-初始Prompt：初始化后端 / 修改后Prompt：严格对齐project-analysis.md创建完整后端项目骨架 / 修改原因：一开始只想着快速搭建后端，但意识到需要完全按照project-analysis.md文档里的技术栈（Spring Boot 2.6.7、Gradle 7.4.1）和目录结构来，这样才能保证项目和RealWorld官方规范一致
-[AI输出处理]
+
+**Prompt演化过程**:
+- 初始Prompt：初始化后端
+- 修改后Prompt：严格对齐project-analysis.md创建完整后端项目骨架
+- 修改原因：一开始只想着快速搭建后端，但意识到需要完全按照project-analysis.md文档里的技术栈（Spring Boot 2.6.7、Gradle 7.4.1）和目录结构来，这样才能保证项目和RealWorld官方规范一致
+
+**AI输出处理**:
 直接使用，按照要求创建完整的目录结构和文件
-[问题与反思]
+
+**问题与反思**:
 成功验证了后端项目可以正常启动！在Java 17环境下，Spring Boot 2.6.7 + Gradle 7.4.1项目成功启动，Tomcat在8082端口运行，上下文路径/api，所有组件正常初始化。
 
 ---
 
 ## 第3条记录
 
-[类型] feat
-[任务描述]
+**类型**: feat
+
+**任务描述**:
 在frontend/目录初始化Vue 3.5.25 + Vite 7.3.1 + TypeScript项目，严格对齐project-analysis.md，安装依赖：vue-router 4.6.4、axios 1.7.7、@vitejs/plugin-vue 6.0.2、@vitejs/plugin-vue-jsx 5.1.5、@types/node 25.5.0，配置vite.config.ts：代理到http://localhost:8082/api、路径别名@，创建目录结构：src/api/、src/views/、src/components/、src/router/，配置src/api/index.ts（Axios实例）、src/router/index.ts骨架
-[实现思路]
+
+**实现思路**:
 严格按照project-analysis.md中的技术栈和目录结构手动创建项目，确保版本号精确匹配，配置完整的开发环境骨架，参考openapi.yml规范
-[AI参与情况]
+
+**AI参与情况**:
 使用Trae AI完成前端初始化，核心Prompt：手动创建Vue 3项目+精确版本依赖+配置文件+目录结构
-[Prompt演化过程]
-初始Prompt：初始化前端 / 修改后Prompt：严格对齐project-analysis.md，使用指定版本号，创建完整项目结构和配置文件 / 修改原因：一开始考虑使用vite create脚手架，但意识到需要精确控制版本号（Vue 3.5.25、Vite 7.3.1等），所以手动创建所有配置文件和目录结构，确保完全符合文档要求
-[AI输出处理]
+
+**Prompt演化过程**:
+- 初始Prompt：初始化前端
+- 修改后Prompt：严格对齐project-analysis.md，使用指定版本号，创建完整项目结构和配置文件
+- 修改原因：一开始考虑使用vite create脚手架，但意识到需要精确控制版本号（Vue 3.5.25、Vite 7.3.1等），所以手动创建所有配置文件和目录结构，确保完全符合文档要求
+
+**AI输出处理**:
 直接使用，按照要求创建所有文件和目录，然后安装依赖并启动服务器验证
-[问题与反思]
+
+**问题与反思**:
 成功验证前端项目可以正常启动！Vue 3.5.25 + Vite 7.3.1项目在localhost:5173成功运行，所有依赖安装成功，配置文件正确，目录结构完整
 
 ---
 
 ## 第4条记录
 
-[类型] feat
-[任务描述]
+**类型**: feat
+
+**任务描述**:
 开发backend用户认证模块，严格对齐project-analysis.md和openapi.yml：创建UserEntity、UserRepository、UserDto、UserService、UsersController、UserController；实现用户注册（BCrypt加密）、登录、JWT生成/验证、获取/更新用户信息；配置Spring Security、JwtUtils、JWTAuthFilter、UserDetailsServiceImpl
-[实现思路]
+
+**实现思路**:
 先创建用户实体类和数据访问层，然后创建DTO、Service层和Controller，最后完善安全配置，确保所有接口符合RealWorld官方API规范，使用BCrypt加密密码，JWT Token只存储userId，不包含敏感信息
-[AI参与情况]
+
+**AI参与情况**:
 使用Trae AI完成用户认证模块开发，核心Prompt：创建用户认证模块+JWT只存userId+BCrypt加密
-[Prompt演化过程]
-初始Prompt：实现JWT / 修改后Prompt：按RealWorld规范只存userId，不存敏感信息 / 修改原因：AI初始生成的JWT可能包含密码、邮箱等敏感信息，存在安全隐患，RealWorld规范要求JWT只包含必要的用户标识信息（userId）
-[AI输出处理]
+
+**Prompt演化过程**:
+- 初始Prompt：实现JWT
+- 修改后Prompt：按RealWorld规范只存userId，不存敏感信息
+- 修改原因：AI初始生成的JWT可能包含密码、邮箱等敏感信息，存在安全隐患，RealWorld规范要求JWT只包含必要的用户标识信息（userId）
+
+**AI输出处理**:
 直接使用，按照要求创建所有文件，JwtUtils只在token中存储userId和username，不包含密码等敏感信息
-[问题与反思]
+
+**问题与反思**:
 遇到构建失败，缺少validation依赖，已在build.gradle中添加spring-boot-starter-validation解决
 
 ---
 
 ## 第5条记录
 
-[类型] fix
-[任务描述]
+**类型**: fix
+
+**任务描述**:
 解决Gradle wrapper文件缺失问题：从GitHub下载7.4.1版本的gradle-wrapper.jar，确保gradlew命令可用
-[实现思路]
+
+**实现思路**:
 从gradle-wrapper.properties中确认需要Gradle 7.4.1，使用PowerShell从GitHub的gradle仓库直接下载对应版本的gradle-wrapper.jar文件
-[AI参与情况]
+
+**AI参与情况**:
 使用Trae AI完成，核心Prompt：不要在IDE中，下载对应版本的gradle-wrapper.jar解决问题
-[Prompt演化过程]
-初始Prompt：Gradle wrapper文件缺失怎么解决 / 修改后Prompt：不要在IDE中，下载对应版本的gradle-wrapper.jar / 修改原因：用户明确要求不要在IDE中，需要下载对应的gradle-wrapper.jar文件
-[AI输出处理]
+
+**Prompt演化过程**:
+- 初始Prompt：Gradle wrapper文件缺失怎么解决
+- 修改后Prompt：不要在IDE中，下载对应版本的gradle-wrapper.jar
+- 修改原因：用户明确要求不要在IDE中，需要下载对应的gradle-wrapper.jar文件
+
+**AI输出处理**:
 使用Invoke-WebRequest从https://raw.githubusercontent.com/gradle/gradle/v7.4.1/gradle/wrapper/gradle-wrapper.jar 下载文件，成功恢复gradlew命令
-[问题与反思]
+
+**问题与反思**:
 gradle-wrapper.jar通常被.gitignore忽略，后续注意提交wrapper文件到git
 
 ---
 
 ## 第6条记录
 
-[类型] feat
-[任务描述]
+**类型**: feat
+
+**任务描述**:
 开发frontend用户认证模块，严格对齐project-analysis.md和openapi.yml：封装src/api/user.ts（register、login、getCurrentUser、updateUser）；创建Login.vue、Register.vue、Settings.vue；实现表单验证、localStorage存储Token、路由守卫；参考openapi.yml的用户接口格式
-[实现思路]
+
+**实现思路**:
 首先创建API类型定义，然后封装用户API，接着创建登录、注册、设置页面，再配置路由和路由守卫，最后添加导航栏，确保所有功能按照RealWorld官方规范实现，Token存储在localStorage中，路由守卫控制访问权限
-[AI参与情况]
+
+**AI参与情况**:
 使用Trae AI完成前端用户认证模块开发，核心Prompt：开发前端用户认证模块+严格对齐规范+localStorage存储Token
-[Prompt演化过程]
-初始Prompt：开发前端认证 / 修改后Prompt：封装API+创建页面+表单验证+Token存储+路由守卫+对齐openapi.yml / 修改原因：用户明确要求完整的用户认证模块，包含所有功能细节，并需要严格对齐project-analysis.md和openapi.yml
-[AI输出处理]
+
+**Prompt演化过程**:
+- 初始Prompt：开发前端认证
+- 修改后Prompt：封装API+创建页面+表单验证+Token存储+路由守卫+对齐openapi.yml
+- 修改原因：用户明确要求完整的用户认证模块，包含所有功能细节，并需要严格对齐project-analysis.md和openapi.yml
+
+**AI输出处理**:
 直接使用，创建了src/api/types.ts、src/api/user.ts、src/views/Login.vue、Register.vue、Settings.vue，更新了router/index.ts和App.vue，添加了全局样式
-[问题与反思]
+
+**问题与反思**:
 前端项目成功启动！开发服务器在http://localhost:5173/运行，所有页面和功能正常，路由守卫正确工作，localStorage能正确存储Token
 
 ---
 
 ## 第7条记录
 
-[类型] fix
-[任务描述]
+**类型**: fix
+
+**任务描述**:
 集成官网CSS样式文件，修复前端用户认证状态更新问题：登录后导航栏不显示用户名、退出登录后导航栏状态不更新
-[实现思路]
+
+**实现思路**:
 首先替换style.css为官网完整样式文件，然后重构状态管理机制：在App.vue中直接使用ref管理状态，用provide/inject共享给子组件，确保登录和退出时状态正确响应式更新
-[AI参与情况]
+
+**AI参与情况**:
 使用Trae AI完成，核心Prompt：集成官网CSS+修复登录/退出状态更新问题
-[Prompt演化过程]
-初始Prompt：集成官网CSS / 修改后Prompt：集成官网CSS+修复退出登录状态不更新+重构状态管理 / 修改原因：用户反馈退出登录后页面显示不正确，且登录后导航栏状态也有问题，需要完整的状态管理重构
-[AI输出处理]
+
+**Prompt演化过程**:
+- 初始Prompt：集成官网CSS
+- 修改后Prompt：集成官网CSS+修复退出登录状态不更新+重构状态管理
+- 修改原因：用户反馈退出登录后页面显示不正确，且登录后导航栏状态也有问题，需要完整的状态管理重构
+
+**AI输出处理**:
 直接使用，替换style.css为官网完整CSS，重构App.vue状态管理，更新Login/Register/Settings使用inject，将isLoggedIn从computed改为独立ref显式更新
-[问题与反思]
+
+**问题与反思**:
 状态管理重构成功！使用provide/inject替代store方案，避免了响应式失效问题，登录和退出功能现在完全正常
 
 ---
-
