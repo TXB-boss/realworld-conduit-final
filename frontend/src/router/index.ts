@@ -40,6 +40,11 @@ const routes: RouteRecordRaw[] = [
     path: '/article/:slug',
     name: 'Article',
     component: () => import('@/views/Article.vue')
+  },
+  {
+    path: '/profile/:username',
+    name: 'Profile',
+    component: () => import('@/views/Profile.vue')
   }
 ]
 

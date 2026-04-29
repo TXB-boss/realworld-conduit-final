@@ -261,3 +261,29 @@ gradle-wrapper.jar通常被.gitignore忽略，后续注意提交wrapper文件到
 所有后端业务模块都已经完整实现！通过API测试验证：1.评论模块正常（添加评论、获取评论）；2.点赞模块正常（点赞、favorited和favoritesCount正确更新）；3.标签模块正常（获取所有标签）；4.关注模块和个人资料模块正常；所有权限控制也正常工作（只能删除自己的评论）。后端服务在8082端口正常运行，所有接口符合RealWorld官方规范
 
 ---
+
+## 第11条记录
+
+**类型**: feat
+
+**任务描述**:
+开发frontend剩余业务模块，严格对齐project-analysis.md和openapi.yml：1.封装src/api/comment.ts、src/api/favorite.ts、src/api/tag.ts（已存在）、src/api/profile.ts；2.Article.vue已有评论列表、添加/删除评论、点赞按钮；3.Home.vue已有标签云；4.创建Profile.vue（个人资料、关注/取消关注）；5.所有接口格式遵循openapi.yml
+
+**实现思路**:
+首先检查现有代码，发现Article.vue已经包含评论列表、添加/删除评论、点赞按钮功能，Home.vue已经有标签云，tag.ts也已经存在。需要创建的是：profile.ts、comment.ts、favorite.ts API文件，以及Profile.vue组件，同时更新路由配置添加Profile路由。所有API严格按照openapi.yml定义的接口格式实现
+
+**AI参与情况**:
+使用Trae AI完成剩余模块开发，核心Prompt：创建profile.ts/comment.ts/favorite.ts API+创建Profile.vue组件+更新路由配置
+
+**Prompt演化过程**:
+- 初始Prompt：开发剩余模块
+- 修改后Prompt：先检查现有代码，发现部分功能已存在，只需创建缺少的API文件、Profile.vue组件和更新路由
+- 修改原因：在开始开发之前，先检查了现有的前端代码，发现Article.vue、Home.vue、tag.ts等已经有部分功能，只需要创建缺少的部分
+
+**AI输出处理**:
+直接使用，创建了src/api/profile.ts（getProfile、followUser、unfollowUser）、src/api/comment.ts（getComments、addComment、deleteComment）、src/api/favorite.ts（favoriteArticle、unfavoriteArticle），创建了Profile.vue组件（包含个人资料显示、关注/取消关注、文章列表、收藏文章列表），更新了router/index.ts添加Profile路由
+
+**问题与反思**:
+所有剩余业务模块开发完成！包括：1.完整的API封装（profile.ts、comment.ts、favorite.ts）；2.Profile.vue个人资料页面（支持关注/取消关注，显示用户文章和收藏文章）；3.路由配置已更新；所有接口格式严格遵循openapi.yml规范，与现有代码风格保持一致
+
+---
