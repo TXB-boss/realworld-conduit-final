@@ -74,3 +74,21 @@
 
 ---
 
+## 第5条记录
+
+[类型] fix
+[任务描述]
+解决Gradle wrapper文件缺失问题：从GitHub下载7.4.1版本的gradle-wrapper.jar，确保gradlew命令可用
+[实现思路]
+从gradle-wrapper.properties中确认需要Gradle 7.4.1，使用PowerShell从GitHub的gradle仓库直接下载对应版本的gradle-wrapper.jar文件
+[AI参与情况]
+使用Trae AI完成，核心Prompt：不要在IDE中，下载对应版本的gradle-wrapper.jar解决问题
+[Prompt演化过程]
+初始Prompt：Gradle wrapper文件缺失怎么解决 / 修改后Prompt：不要在IDE中，下载对应版本的gradle-wrapper.jar / 修改原因：用户明确要求不要在IDE中，需要下载对应的gradle-wrapper.jar文件
+[AI输出处理]
+使用Invoke-WebRequest从https://raw.githubusercontent.com/gradle/gradle/v7.4.1/gradle/wrapper/gradle-wrapper.jar 下载文件，成功恢复gradlew命令
+[问题与反思]
+gradle-wrapper.jar通常被.gitignore忽略，后续注意提交wrapper文件到git
+
+---
+
