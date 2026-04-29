@@ -183,3 +183,29 @@ gradle-wrapper.jar通常被.gitignore忽略，后续注意提交wrapper文件到
 状态管理重构成功！使用provide/inject替代store方案，避免了响应式失效问题，登录和退出功能现在完全正常
 
 ---
+
+## 第8条记录
+
+**类型**: feat
+
+**任务描述**:
+开发backend文章模块，严格对齐project-analysis.md和openapi.yml：创建ArticleEntity、ArticleRepository、ArticleDto、ArticleQueryParam、FeedParams、ArticleService、ArticlesController；实现文章发布/编辑/删除、列表查询（按标签/作者/收藏）、Feed流、详情查询；实现Slug生成（URL友好、处理中文、处理重复添加数字后缀）；使用@EntityGraph解决N+1查询问题；同时开发Profile、Comment、Favorite、Tag相关功能
+
+**实现思路**:
+先创建所有实体类（ArticleEntity、ArticleTagRelationEntity、FavoriteEntity、CommentEntity、FollowEntity）和Repository层，然后创建DTO和参数模型，接着实现Service层业务逻辑（包括Slug生成、@EntityGraph优化查询），最后创建Controller层，确保所有接口完全符合RealWorld官方API规范
+
+**AI参与情况**:
+使用Trae AI完成文章模块开发，核心Prompt：开发文章模块+@EntityGraph解决N+1+Slug生成处理中文和重复
+
+**Prompt演化过程**:
+- 初始Prompt：实现文章列表
+- 修改后Prompt：使用@EntityGraph一次性加载作者和标签
+- 修改原因：AI初始生成的文章列表查询会出现N+1查询问题，每篇文章单独查询作者和标签，性能差，需要使用@EntityGraph进行优化，一次性加载所有关联数据
+
+**AI输出处理**:
+直接使用，严格按照要求创建所有文件，ArticleEntity使用@NamedEntityGraph定义实体图，ArticleRepository使用@EntityGraph加载关联数据，Slug生成支持URL友好、中文处理和重复检测
+
+**问题与反思**:
+代码编译成功！通过@EntityGraph有效避免了N+1查询问题，Slug生成逻辑完整，支持中文标题和重复标题处理，所有接口符合RealWorld规范
+
+---
