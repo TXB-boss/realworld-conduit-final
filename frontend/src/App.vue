@@ -9,6 +9,11 @@
           </li>
           <template v-if="isLoggedIn">
             <li class="nav-item">
+              <router-link class="nav-link" to="/editor">
+                <i class="ion-compose"></i>&nbsp;New Post
+              </router-link>
+            </li>
+            <li class="nav-item">
               <router-link class="nav-link" to="/settings">
                 <i class="ion-gear-a"></i>&nbsp;Settings
               </router-link>

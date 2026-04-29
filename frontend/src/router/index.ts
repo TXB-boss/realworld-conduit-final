@@ -23,6 +23,23 @@ const routes: RouteRecordRaw[] = [
     name: 'Settings',
     component: () => import('@/views/Settings.vue'),
     meta: { requiresAuth: true }
+  },
+  {
+    path: '/editor',
+    name: 'Editor',
+    component: () => import('@/views/Editor.vue'),
+    meta: { requiresAuth: true }
+  },
+  {
+    path: '/editor/:slug',
+    name: 'EditArticle',
+    component: () => import('@/views/Editor.vue'),
+    meta: { requiresAuth: true }
+  },
+  {
+    path: '/article/:slug',
+    name: 'Article',
+    component: () => import('@/views/Article.vue')
   }
 ]
 
