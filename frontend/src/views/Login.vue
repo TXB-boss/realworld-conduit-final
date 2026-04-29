@@ -7,36 +7,30 @@
           <p class="text-xs-center">
             <router-link to="/register">Need an account?</router-link>
           </p>
-
-          <ul v-if="errors.length" class="error-messages">
+          
+          <ul class="error-messages" v-if="errors.length">
             <li v-for="error in errors" :key="error">{{ error }}</li>
           </ul>
-
+          
           <form @submit.prevent="submit">
             <fieldset class="form-group">
               <input
-                v-model="email"
-                type="email"
                 class="form-control form-control-lg"
+                type="email"
                 placeholder="Email"
-                required
+                v-model="email"
               />
             </fieldset>
             <fieldset class="form-group">
               <input
-                v-model="password"
-                type="password"
                 class="form-control form-control-lg"
+                type="password"
                 placeholder="Password"
-                required
+                v-model="password"
               />
             </fieldset>
-            <button
-              :disabled="isLoading"
-              type="submit"
-              class="btn btn-lg btn-primary pull-xs-right"
-            >
-              Sign In
+            <button class="btn btn-lg btn-primary pull-xs-right" :disabled="isLoading">
+              {{ isLoading ? 'Signing in...' : 'Sign In' }}
             </button>
           </form>
         </div>
@@ -46,11 +40,15 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, inject } from 'vue'
 import { useRouter } from 'vue-router'
 import { login } from '@/api/user'
+import type { User } from '@/api/types'
 
 const router = useRouter()
+const userState = inject<{
+  login: (user: User) => void
+}>('userState')!
 
 const email = ref('')
 const password = ref('')
@@ -69,8 +67,7 @@ const submit = async () => {
       }
     })
     
-    localStorage.setItem('token', response.user.token)
-    localStorage.setItem('user', JSON.stringify(response.user))
+    userState.login(response.user)
     router.push('/')
   } catch (err: any) {
     if (err.response?.data?.errors) {
@@ -86,13 +83,3 @@ const submit = async () => {
   }
 }
 </script>
-
-<style scoped>
-.auth-page {
-  padding: 3rem 0;
-}
-
-.error-messages {
-  color: #b85c5c;
-}
-</style>

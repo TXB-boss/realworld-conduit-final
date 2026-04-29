@@ -36,19 +36,43 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue'
+import { ref, onMounted, provide } from 'vue'
 import { getCurrentUser } from '@/api/user'
 import type { User } from '@/api/types'
 
+// 直接在 App.vue 中管理状态
 const currentUser = ref<User | null>(null)
+const isLoggedIn = ref(!!localStorage.getItem('token'))
 
-const isLoggedIn = computed(() => !!localStorage.getItem('token'))
+// 提供状态给子组件
+provide('userState', {
+  currentUser,
+  isLoggedIn,
+  login: (user: User) => {
+    localStorage.setItem('token', user.token)
+    localStorage.setItem('user', JSON.stringify(user))
+    currentUser.value = user
+    isLoggedIn.value = true
+  },
+  logout: () => {
+    localStorage.removeItem('token')
+    localStorage.removeItem('user')
+    currentUser.value = null
+    isLoggedIn.value = false
+  },
+  updateUser: (user: User) => {
+    localStorage.setItem('token', user.token)
+    localStorage.setItem('user', JSON.stringify(user))
+    currentUser.value = user
+  }
+})
 
 onMounted(async () => {
   const savedUser = localStorage.getItem('user')
   if (savedUser) {
     try {
       currentUser.value = JSON.parse(savedUser)
+      isLoggedIn.value = true
     } catch (e) {
       console.error('Failed to parse saved user:', e)
     }
@@ -62,6 +86,8 @@ onMounted(async () => {
     } catch (e) {
       localStorage.removeItem('token')
       localStorage.removeItem('user')
+      currentUser.value = null
+      isLoggedIn.value = false
     }
   }
 })

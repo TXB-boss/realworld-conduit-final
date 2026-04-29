@@ -4,67 +4,59 @@
       <div class="row">
         <div class="col-md-6 offset-md-3 col-xs-12">
           <h1 class="text-xs-center">Your Settings</h1>
-
-          <ul v-if="errors.length" class="error-messages">
+          
+          <ul class="error-messages" v-if="errors.length">
             <li v-for="error in errors" :key="error">{{ error }}</li>
           </ul>
-
+          
           <form @submit.prevent="submit">
-            <fieldset>
-              <fieldset class="form-group">
-                <input
-                  v-model="image"
-                  type="text"
-                  class="form-control"
-                  placeholder="URL of profile picture"
-                />
-              </fieldset>
-              <fieldset class="form-group">
-                <input
-                  v-model="username"
-                  type="text"
-                  class="form-control form-control-lg"
-                  placeholder="Username"
-                  required
-                />
-              </fieldset>
-              <fieldset class="form-group">
-                <textarea
-                  v-model="bio"
-                  class="form-control form-control-lg"
-                  rows="8"
-                  placeholder="Short bio about you"
-                ></textarea>
-              </fieldset>
-              <fieldset class="form-group">
-                <input
-                  v-model="email"
-                  type="email"
-                  class="form-control form-control-lg"
-                  placeholder="Email"
-                  required
-                />
-              </fieldset>
-              <fieldset class="form-group">
-                <input
-                  v-model="password"
-                  type="password"
-                  class="form-control form-control-lg"
-                  placeholder="New Password (leave blank to keep current)"
-                />
-              </fieldset>
-              <button
-                :disabled="isLoading"
-                type="submit"
-                class="btn btn-lg btn-primary pull-xs-right"
-              >
-                Update Settings
-              </button>
+            <fieldset class="form-group">
+              <input
+                class="form-control"
+                type="text"
+                placeholder="URL of profile picture"
+                v-model="image"
+              />
             </fieldset>
+            <fieldset class="form-group">
+              <input
+                class="form-control form-control-lg"
+                type="text"
+                placeholder="Username"
+                v-model="username"
+              />
+            </fieldset>
+            <fieldset class="form-group">
+              <textarea
+                class="form-control form-control-lg"
+                rows="8"
+                placeholder="Short bio about you"
+                v-model="bio"
+              ></textarea>
+            </fieldset>
+            <fieldset class="form-group">
+              <input
+                class="form-control form-control-lg"
+                type="email"
+                placeholder="Email"
+                v-model="email"
+              />
+            </fieldset>
+            <fieldset class="form-group">
+              <input
+                class="form-control form-control-lg"
+                type="password"
+                placeholder="New Password"
+                v-model="password"
+              />
+            </fieldset>
+            <button class="btn btn-lg btn-primary pull-xs-right" :disabled="isLoading">
+              {{ isLoading ? 'Updating...' : 'Update Settings' }}
+            </button>
           </form>
-
+          
           <hr />
-
+          
           <button class="btn btn-outline-danger" @click="logout">
             Or click here to logout.
           </button>
@@ -75,12 +67,16 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, inject, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { getCurrentUser, updateUser } from '@/api/user'
 import type { User } from '@/api/types'
 
 const router = useRouter()
+const userState = inject<{
+  updateUser: (user: User) => void
+  logout: () => void
+}>('userState')!
 
 const image = ref('')
 const username = ref('')
@@ -121,8 +117,7 @@ const submit = async () => {
     
     const response = await updateUser({ user: updateData })
     
-    localStorage.setItem('token', response.user.token)
-    localStorage.setItem('user', JSON.stringify(response.user))
+    userState.updateUser(response.user)
     router.push('/')
   } catch (err: any) {
     if (err.response?.data?.errors) {
@@ -139,18 +134,7 @@ const submit = async () => {
 }
 
 const logout = () => {
-  localStorage.removeItem('token')
-  localStorage.removeItem('user')
+  userState.logout()
   router.push('/')
 }
 </script>
-
-<style scoped>
-.settings-page {
-  padding: 3rem 0;
-}
-
-.error-messages {
-  color: #b85c5c;
-}
-</style>
