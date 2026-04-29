@@ -25,8 +25,8 @@ public class JWTAuthFilter extends OncePerRequestFilter {
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
         String token = parseToken(request);
         if (token != null && jwtUtils.validateToken(token)) {
-            String username = jwtUtils.getUsernameFromToken(token);
-            AuthUserDetails userDetails = userDetailsService.loadUserByUsername(username);
+            Long id = jwtUtils.getIdFromToken(token);
+            AuthUserDetails userDetails = userDetailsService.loadUserById(id);
             UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(
                     userDetails,
                     null,

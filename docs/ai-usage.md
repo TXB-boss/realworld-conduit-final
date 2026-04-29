@@ -56,3 +56,21 @@
 
 ---
 
+## 第4条记录
+
+[类型] feat
+[任务描述]
+开发backend用户认证模块，严格对齐project-analysis.md和openapi.yml：创建UserEntity、UserRepository、UserDto、UserService、UsersController、UserController；实现用户注册（BCrypt加密）、登录、JWT生成/验证、获取/更新用户信息；配置Spring Security、JwtUtils、JWTAuthFilter、UserDetailsServiceImpl
+[实现思路]
+先创建用户实体类和数据访问层，然后创建DTO、Service层和Controller，最后完善安全配置，确保所有接口符合RealWorld官方API规范，使用BCrypt加密密码，JWT Token只存储userId，不包含敏感信息
+[AI参与情况]
+使用Trae AI完成用户认证模块开发，核心Prompt：创建用户认证模块+JWT只存userId+BCrypt加密
+[Prompt演化过程]
+初始Prompt：实现JWT / 修改后Prompt：按RealWorld规范只存userId，不存敏感信息 / 修改原因：AI初始生成的JWT可能包含密码、邮箱等敏感信息，存在安全隐患，RealWorld规范要求JWT只包含必要的用户标识信息（userId）
+[AI输出处理]
+直接使用，按照要求创建所有文件，JwtUtils只在token中存储userId和username，不包含密码等敏感信息
+[问题与反思]
+遇到构建失败，缺少validation依赖，已在build.gradle中添加spring-boot-starter-validation解决
+
+---
+
