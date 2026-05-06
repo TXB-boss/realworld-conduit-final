@@ -39,7 +39,7 @@
                   class="form-control"
                   placeholder="Enter tags"
                   v-model="tagInput"
-                  @keyup.enter.prevent="addTag"
+                  @keydown.enter.prevent="addTag"
                 />
                 <div class="tag-list">
                   <span class="tag-pill tag-default" v-for="(tag, index) in article.tagList" :key="index">
