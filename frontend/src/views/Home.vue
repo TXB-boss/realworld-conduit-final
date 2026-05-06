@@ -50,6 +50,7 @@
               :article="article"
               @favorite="handleFavorite"
               @unfavorite="handleUnfavorite"
+              @delete="handleDelete"
             />
 
             <ul class="pagination">
@@ -95,7 +96,7 @@
 
 <script setup lang="ts">
 import { ref, onMounted, inject, computed } from 'vue'
-import { getArticles, getFeed, favoriteArticle, unfavoriteArticle } from '@/api/article'
+import { getArticles, getFeed, favoriteArticle, unfavoriteArticle, deleteArticle } from '@/api/article'
 import { getTags } from '@/api/tag'
 import type { Article } from '@/api/types'
 import ArticlePreview from '@/components/ArticlePreview.vue'
@@ -109,9 +110,7 @@ const selectedTag = ref<string | null>(null)
 const currentPage = ref(1)
 const limit = 10
 
-const userState = inject<{
-  isLoggedIn: boolean
-}>('userState')!
+const userState = inject<any>('userState')!
 
 const isLoggedIn = userState.isLoggedIn
 
@@ -121,7 +120,7 @@ const loadArticles = async () => {
     const offset = (currentPage.value - 1) * limit
     let response
 
-    if (feedType.value === 'feed' && isLoggedIn) {
+    if (feedType.value === 'feed' && isLoggedIn.value) {
       response = await getFeed({ offset, limit })
     } else {
       response = await getArticles({
@@ -190,6 +189,16 @@ const updateArticleInList = (updatedArticle: Article) => {
   const index = articles.value.findIndex(a => a.slug === updatedArticle.slug)
   if (index !== -1) {
     articles.value[index] = updatedArticle
+  }
+}
+
+const handleDelete = async (slug: string) => {
+  try {
+    await deleteArticle(slug)
+    articles.value = articles.value.filter(a => a.slug !== slug)
+    articlesCount.value--
+  } catch (error) {
+    console.error('Error deleting article:', error)
   }
 }
 

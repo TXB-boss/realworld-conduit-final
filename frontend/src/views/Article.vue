@@ -25,19 +25,18 @@
             <button class="btn btn-sm btn-outline-danger" @click="handleDelete">
               <i class="ion-trash-a"></i> Delete Article
             </button>
+            &nbsp;
           </template>
-          <template v-else>
-            <button
-              class="btn btn-sm"
-              :class="article?.favorited ? 'btn-primary' : 'btn-outline-primary'"
-              @click="toggleFavorite"
-              :disabled="!isLoggedIn"
-            >
-              <i class="ion-heart"></i>
-              {{ article?.favorited ? ' Unfavorite Article' : ' Favorite Article' }}
-              <span class="counter">({{ article?.favoritesCount }})</span>
-            </button>
-          </template>
+          <button
+            class="btn btn-sm"
+            :class="article?.favorited ? 'btn-primary' : 'btn-outline-primary'"
+            @click="toggleFavorite"
+            :disabled="!isLoggedIn"
+          >
+            <i class="ion-heart"></i>
+            {{ article?.favorited ? ' Unfavorite Article' : ' Favorite Article' }}
+            <span class="counter">({{ article?.favoritesCount }})</span>
+          </button>
         </div>
       </div>
     </div>
@@ -60,43 +59,7 @@
 
       <hr />
 
-      <div class="article-actions">
-        <div class="article-meta">
-          <router-link :to="`/profile/${article?.author.username}`">
-            <img :src="article?.author.image || defaultAvatar" />
-          </router-link>
-          <div class="info">
-            <router-link class="author" :to="`/profile/${article?.author.username}`">
-              {{ article?.author.username }}
-            </router-link>
-            <span class="date">{{ formatDate(article?.createdAt || '') }}</span>
-          </div>
-          <template v-if="canModify">
-            <router-link
-              class="btn btn-sm btn-outline-secondary"
-              :to="`/editor/${article?.slug}`"
-            >
-              <i class="ion-edit"></i> Edit Article
-            </router-link>
-            &nbsp;
-            <button class="btn btn-sm btn-outline-danger" @click="handleDelete">
-              <i class="ion-trash-a"></i> Delete Article
-            </button>
-          </template>
-          <template v-else>
-            <button
-              class="btn btn-sm"
-              :class="article?.favorited ? 'btn-primary' : 'btn-outline-primary'"
-              @click="toggleFavorite"
-              :disabled="!isLoggedIn"
-            >
-              <i class="ion-heart"></i>
-              {{ article?.favorited ? ' Unfavorite Article' : ' Favorite Article' }}
-              <span class="counter">({{ article?.favoritesCount }})</span>
-            </button>
-          </template>
-        </div>
-      </div>
+
 
       <div class="row">
         <div class="col-xs-12 col-md-8 offset-md-2">
@@ -143,9 +106,13 @@
                   {{ comment.author.username }}
                 </router-link>
                 <span class="date-posted">{{ formatDate(comment.createdAt) }}</span>
-                <span class="mod-options" v-if="isCurrentUserAuthor(comment)">
-                  <i class="ion-trash-a" @click="deleteComment(comment.id)"></i>
-                </span>
+                <button 
+                  v-if="isCurrentUserAuthor(comment)"
+                  class="btn btn-sm btn-outline-danger pull-xs-right"
+                  @click="deleteComment(comment.id)"
+                >
+                  <i class="ion-trash-a"></i> Delete Comment
+                </button>
               </div>
             </div>
           </div>
@@ -183,18 +150,15 @@ const article = ref<Article | null>(null)
 const comments = ref<Comment[]>([])
 const commentBody = ref('')
 
-const userState = inject<{
-  isLoggedIn: boolean
-  currentUser: User | null
-}>('userState')!
+const userState = inject<any>('userState')!
 
 const isLoggedIn = userState.isLoggedIn
-const currentUser = computed(() => userState.currentUser)
+const currentUser = userState.currentUser
 
 const defaultAvatar = 'https://static.productionready.io/images/smiley-cyrus.jpg'
 
 const canModify = computed(() => {
-  return isLoggedIn && article.value?.author.username === currentUser.value?.username
+  return isLoggedIn.value && article.value?.author.username === currentUser.value?.username
 })
 
 const formatDate = (dateString: string) => {
@@ -207,7 +171,7 @@ const formatDate = (dateString: string) => {
 }
 
 const isCurrentUserAuthor = (comment: Comment) => {
-  return isLoggedIn && comment.author.username === currentUser.value?.username
+  return isLoggedIn.value && comment.author.username === currentUser.value?.username
 }
 
 const loadArticle = async () => {
@@ -244,7 +208,7 @@ const handleDelete = async () => {
 }
 
 const toggleFavorite = async () => {
-  if (!article.value || !isLoggedIn) return
+  if (!article.value || !isLoggedIn.value) return
 
   try {
     let response

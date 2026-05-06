@@ -65,6 +65,7 @@
               :article="article"
               @favorite="handleFavorite"
               @unfavorite="handleUnfavorite"
+              @delete="handleDelete"
             />
 
             <ul class="pagination">
@@ -91,7 +92,7 @@
 <script setup lang="ts">
 import { ref, onMounted, inject, computed } from 'vue'
 import { useRoute } from 'vue-router'
-import { getArticles, favoriteArticle, unfavoriteArticle } from '@/api/article'
+import { getArticles, favoriteArticle, unfavoriteArticle, deleteArticle } from '@/api/article'
 import { getProfile, followUser, unfollowUser } from '@/api/profile'
 import type { Article, Profile, User } from '@/api/types'
 import ArticlePreview from '@/components/ArticlePreview.vue'
@@ -106,18 +107,15 @@ const feedType = ref<'my' | 'favorited'>('my')
 const currentPage = ref(1)
 const limit = 10
 
-const userState = inject<{
-  isLoggedIn: boolean
-  currentUser: User | null
-}>('userState')!
+const userState = inject<any>('userState')!
 
 const isLoggedIn = userState.isLoggedIn
-const currentUser = computed(() => userState.currentUser)
+const currentUser = userState.currentUser
 
 const defaultAvatar = 'https://static.productionready.io/images/smiley-cyrus.jpg'
 
 const canModify = computed(() => {
-  return isLoggedIn && profile.value?.username === currentUser.value?.username
+  return isLoggedIn.value && profile.value?.username === currentUser.value?.username
 })
 
 const loadProfile = async () => {
@@ -165,7 +163,7 @@ const setPage = (page: number) => {
 }
 
 const toggleFollow = async () => {
-  if (!profile.value || !isLoggedIn) return
+  if (!profile.value || !isLoggedIn.value) return
 
   try {
     let response
@@ -202,6 +200,16 @@ const updateArticleInList = (updatedArticle: Article) => {
   const index = articles.value.findIndex(a => a.slug === updatedArticle.slug)
   if (index !== -1) {
     articles.value[index] = updatedArticle
+  }
+}
+
+const handleDelete = async (slug: string) => {
+  try {
+    await deleteArticle(slug)
+    articles.value = articles.value.filter(a => a.slug !== slug)
+    articlesCount.value--
+  } catch (error) {
+    console.error('Error deleting article:', error)
   }
 }
 
