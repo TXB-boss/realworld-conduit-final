@@ -63,9 +63,6 @@
               v-for="article in articles"
               :key="article.slug"
               :article="article"
-              @favorite="handleFavorite"
-              @unfavorite="handleUnfavorite"
-              @delete="handleDelete"
             />
 
             <ul class="pagination">
@@ -92,9 +89,9 @@
 <script setup lang="ts">
 import { ref, onMounted, inject, computed } from 'vue'
 import { useRoute } from 'vue-router'
-import { getArticles, favoriteArticle, unfavoriteArticle, deleteArticle } from '@/api/article'
+import { getArticles } from '@/api/article'
 import { getProfile, followUser, unfollowUser } from '@/api/profile'
-import type { Article, Profile, User } from '@/api/types'
+import type { Article, Profile } from '@/api/types'
 import ArticlePreview from '@/components/ArticlePreview.vue'
 
 const route = useRoute()
@@ -175,41 +172,6 @@ const toggleFollow = async () => {
     profile.value = response.profile
   } catch (error) {
     console.error('Error toggling follow:', error)
-  }
-}
-
-const handleFavorite = async (slug: string) => {
-  try {
-    const response = await favoriteArticle(slug)
-    updateArticleInList(response.article)
-  } catch (error) {
-    console.error('Error favoriting article:', error)
-  }
-}
-
-const handleUnfavorite = async (slug: string) => {
-  try {
-    const response = await unfavoriteArticle(slug)
-    updateArticleInList(response.article)
-  } catch (error) {
-    console.error('Error unfavoriting article:', error)
-  }
-}
-
-const updateArticleInList = (updatedArticle: Article) => {
-  const index = articles.value.findIndex(a => a.slug === updatedArticle.slug)
-  if (index !== -1) {
-    articles.value[index] = updatedArticle
-  }
-}
-
-const handleDelete = async (slug: string) => {
-  try {
-    await deleteArticle(slug)
-    articles.value = articles.value.filter(a => a.slug !== slug)
-    articlesCount.value--
-  } catch (error) {
-    console.error('Error deleting article:', error)
   }
 }
 

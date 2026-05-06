@@ -121,9 +121,7 @@ a:hover {
 }
 
 a:focus {
-  outline: thin dotted;
-  outline: 5px auto -webkit-focus-ring-color;
-  outline-offset: -2px;
+  outline: none;
 }
 
 a:not([href]) {
@@ -266,8 +264,7 @@ textarea {
 }
 
 button:focus {
-  outline: 1px dotted;
-  outline: 5px auto -webkit-focus-ring-color;
+  outline: none;
 }
 
 fieldset {
@@ -467,9 +464,7 @@ fieldset {
 .btn:active.focus,
 .btn.active:focus,
 .btn.active.focus {
-  outline: thin dotted;
-  outline: 5px auto -webkit-focus-ring-color;
-  outline-offset: -2px;
+  outline: none;
 }
 
 .btn:focus,
@@ -1501,7 +1496,6 @@ footer > .container {
 }
 
 .profile-page .user-info .action-btn {
-  float: right;
   color: var(--text-muted);
   border: 1px solid var(--text-muted);
 }
