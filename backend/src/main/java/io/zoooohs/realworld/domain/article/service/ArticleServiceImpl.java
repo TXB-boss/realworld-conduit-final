@@ -141,8 +141,8 @@ public class ArticleServiceImpl implements ArticleService {
         
         Page<ArticleEntity> articlePage;
         
-        if (queryParam.getTag() != null) {
-            articlePage = articleRepository.findByTag(queryParam.getTag(), pageable);
+        if (queryParam.getTags() != null && !queryParam.getTags().isEmpty()) {
+            articlePage = articleRepository.findByTags(queryParam.getTags(), pageable);
         } else if (queryParam.getAuthor() != null) {
             articlePage = articleRepository.findByAuthorUsername(queryParam.getAuthor(), pageable);
         } else if (queryParam.getFavorited() != null) {

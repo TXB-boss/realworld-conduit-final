@@ -28,6 +28,10 @@ public interface ArticleRepository extends JpaRepository<ArticleEntity, Long> {
     Page<ArticleEntity> findByTag(@Param("tag") String tag, Pageable pageable);
 
     @EntityGraph(value = "Article.withAuthorAndTags", type = EntityGraph.EntityGraphType.LOAD)
+    @Query("SELECT DISTINCT a FROM ArticleEntity a JOIN a.tagList t WHERE t.tag IN :tags ORDER BY a.createdAt DESC")
+    Page<ArticleEntity> findByTags(@Param("tags") List<String> tags, Pageable pageable);
+
+    @EntityGraph(value = "Article.withAuthorAndTags", type = EntityGraph.EntityGraphType.LOAD)
     @Query("SELECT a FROM ArticleEntity a WHERE a.author.username = :author ORDER BY a.createdAt DESC")
     Page<ArticleEntity> findByAuthorUsername(@Param("author") String author, Pageable pageable);
 

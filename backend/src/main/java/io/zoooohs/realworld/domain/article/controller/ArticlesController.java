@@ -22,14 +22,14 @@ public class ArticlesController {
 
     @GetMapping("/articles")
     public ResponseEntity<ArticleDto.MultipleArticlesResponse> listArticles(
-            @RequestParam(required = false) String tag,
+            @RequestParam(required = false) List<String> tags,
             @RequestParam(required = false) String author,
             @RequestParam(required = false) String favorited,
             @RequestParam(required = false, defaultValue = "0") Integer offset,
             @RequestParam(required = false, defaultValue = "20") Integer limit,
             @AuthenticationPrincipal AuthUserDetails authUserDetails) {
         ArticleQueryParam queryParam = ArticleQueryParam.builder()
-                .tag(tag)
+                .tags(tags)
                 .author(author)
                 .favorited(favorited)
                 .offset(offset)

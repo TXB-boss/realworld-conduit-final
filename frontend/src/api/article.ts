@@ -10,7 +10,7 @@ import type {
 } from './types'
 
 export const getArticles = async (params?: {
-  tag?: string
+  tags?: string[]
   author?: string
   favorited?: string
   offset?: number

@@ -26,16 +26,17 @@
               <li class="nav-item">
                 <a
                   class="nav-link"
-                  :class="{ active: feedType === 'global' }"
+                  :class="{ active: feedType === 'global' && selectedTags.length === 0 }"
                   href="#"
                   @click.prevent="setFeedType('global')"
                 >
                   Global Feed
                 </a>
               </li>
-              <li class="nav-item" v-if="selectedTag">
-                <span class="nav-link active">
-                  #{{ selectedTag }}
+              <li class="nav-item" v-for="tag in selectedTags" :key="tag">
+                <span class="nav-link active selected-tag">
+                  #{{ tag }}
+                  <button class="remove-tag-btn" @click.prevent="removeTag(tag)">×</button>
                 </span>
               </li>
             </ul>
@@ -77,7 +78,8 @@
                 class="tag-pill tag-default"
                 v-for="tag in tags"
                 :key="tag"
-                @click.prevent="selectTag(tag)"
+                :class="{ 'tag-selected': selectedTags.includes(tag) }"
+                @click.prevent="toggleTag(tag)"
               >
                 {{ tag }}
               </a>
@@ -103,7 +105,7 @@ const articlesCount = ref(0)
 const tags = ref<string[]>([])
 const isLoading = ref(false)
 const feedType = ref<'global' | 'feed'>('global')
-const selectedTag = ref<string | null>(null)
+const selectedTags = ref<string[]>([])
 const currentPage = ref(1)
 const limit = 10
 
@@ -121,7 +123,7 @@ const loadArticles = async () => {
       response = await getFeed({ offset, limit })
     } else {
       response = await getArticles({
-        tag: selectedTag.value || undefined,
+        tags: selectedTags.value.length > 0 ? selectedTags.value : undefined,
         offset,
         limit
       })
@@ -147,14 +149,28 @@ const loadTags = async () => {
 
 const setFeedType = (type: 'global' | 'feed') => {
   feedType.value = type
-  selectedTag.value = null
+  selectedTags.value = []
   currentPage.value = 1
   loadArticles()
 }
 
-const selectTag = (tag: string) => {
-  selectedTag.value = tag
+const toggleTag = (tag: string) => {
+  const index = selectedTags.value.indexOf(tag)
+  if (index > -1) {
+    selectedTags.value.splice(index, 1)
+  } else {
+    selectedTags.value.push(tag)
+  }
   feedType.value = 'global'
+  currentPage.value = 1
+  loadArticles()
+}
+
+const removeTag = (tag: string) => {
+  const index = selectedTags.value.indexOf(tag)
+  if (index > -1) {
+    selectedTags.value.splice(index, 1)
+  }
   currentPage.value = 1
   loadArticles()
 }
@@ -173,3 +189,47 @@ onMounted(() => {
   loadTags()
 })
 </script>
+
+<style scoped>
+.selected-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 8px 28px 8px 16px;
+  min-width: auto;
+}
+
+.remove-tag-btn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: none;
+  border: none;
+  color: #999;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 50%;
+  font-weight: bold;
+  z-index: 10;
+}
+
+.remove-tag-btn:hover {
+  color: #ff4444;
+}
+
+.tag-selected {
+  background-color: #5cb85c !important;
+  color: white !important;
+}
+
+.tag-list a {
+  transition: all 0.2s ease;
+}
+
+.tag-list a:hover {
+  opacity: 0.8;
+}
+</style>
