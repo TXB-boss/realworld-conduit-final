@@ -15,9 +15,9 @@
               <li class="nav-item">
                 <a
                   class="nav-link"
-                  :class="{ active: feedType === 'feed' }"
+                  :class="{ active: activeTab === 'your-feed' }"
                   href="#"
-                  @click.prevent="setFeedType('feed')"
+                  @click.prevent="setActiveTab('your-feed')"
                   v-if="isLoggedIn"
                 >
                   Your Feed
@@ -26,46 +26,52 @@
               <li class="nav-item">
                 <a
                   class="nav-link"
-                  :class="{ active: feedType === 'global' && selectedTags.length === 0 }"
+                  :class="{ active: activeTab === 'global-feed' }"
                   href="#"
-                  @click.prevent="setFeedType('global')"
+                  @click.prevent="setActiveTab('global-feed')"
                 >
                   Global Feed
                 </a>
               </li>
               <li class="nav-item" v-for="tag in selectedTags" :key="tag">
-                <span class="nav-link active selected-tag">
+                <span
+                  class="nav-link selected-tag"
+                  :class="{ active: activeTab === `tag-${tag}` }"
+                  @click.prevent="setActiveTab(`tag-${tag}`)"
+                >
                   #{{ tag }}
-                  <button class="remove-tag-btn" @click.prevent="removeTag(tag)">×</button>
+                  <button class="remove-tag-btn" @click.prevent.stop="removeTag(tag)">×</button>
                 </span>
               </li>
             </ul>
           </div>
 
-          <div v-if="isLoading">Loading articles...</div>
+          <div class="feed-content">
+            <div v-if="isLoading">Loading articles...</div>
 
-          <div v-else-if="articles.length > 0">
-            <article-preview
-              v-for="article in articles"
-              :key="article.slug"
-              :article="article"
-            />
+            <div v-else-if="articles.length > 0">
+              <article-preview
+                v-for="article in articles"
+                :key="article.slug"
+                :article="article"
+              />
 
-            <ul class="pagination">
-              <li
-                class="page-item"
-                v-for="page in totalPages"
-                :key="page"
-                :class="{ active: currentPage === page }"
-              >
-                <a class="page-link" href="#" @click.prevent="setPage(page)">
-                  {{ page }}
-                </a>
-              </li>
-            </ul>
+              <ul class="pagination">
+                <li
+                  class="page-item"
+                  v-for="page in totalPages"
+                  :key="page"
+                  :class="{ active: currentPage === page }"
+                >
+                  <a class="page-link" href="#" @click.prevent="setPage(page)">
+                    {{ page }}
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div v-else>No articles are here... yet.</div>
           </div>
-
-          <div v-else>No articles are here... yet.</div>
         </div>
 
         <div class="col-md-3">
@@ -104,7 +110,7 @@ const articles = ref<Article[]>([])
 const articlesCount = ref(0)
 const tags = ref<string[]>([])
 const isLoading = ref(false)
-const feedType = ref<'global' | 'feed'>('global')
+const activeTab = ref<string>('global-feed') // 'your-feed' | 'global-feed' | 'tag-xxx'
 const selectedTags = ref<string[]>([])
 const currentPage = ref(1)
 const limit = 10
@@ -119,11 +125,18 @@ const loadArticles = async () => {
     const offset = (currentPage.value - 1) * limit
     let response
 
-    if (feedType.value === 'feed' && isLoggedIn.value) {
+    if (activeTab.value === 'your-feed' && isLoggedIn.value) {
       response = await getFeed({ offset, limit })
-    } else {
+    } else if (activeTab.value.startsWith('tag-')) {
+      const tag = activeTab.value.replace('tag-', '')
       response = await getArticles({
-        tags: selectedTags.value.length > 0 ? selectedTags.value : undefined,
+        tags: [tag],
+        offset,
+        limit
+      })
+    } else {
+      // global-feed
+      response = await getArticles({
         offset,
         limit
       })
@@ -147,9 +160,8 @@ const loadTags = async () => {
   }
 }
 
-const setFeedType = (type: 'global' | 'feed') => {
-  feedType.value = type
-  selectedTags.value = []
+const setActiveTab = (tab: string) => {
+  activeTab.value = tab
   currentPage.value = 1
   loadArticles()
 }
@@ -157,11 +169,16 @@ const setFeedType = (type: 'global' | 'feed') => {
 const toggleTag = (tag: string) => {
   const index = selectedTags.value.indexOf(tag)
   if (index > -1) {
+    // 如果标签已选中，就取消选中并切换到 global-feed
     selectedTags.value.splice(index, 1)
+    if (activeTab.value === `tag-${tag}`) {
+      activeTab.value = 'global-feed'
+    }
   } else {
+    // 添加标签并切换到该标签的 tab
     selectedTags.value.push(tag)
+    activeTab.value = `tag-${tag}`
   }
-  feedType.value = 'global'
   currentPage.value = 1
   loadArticles()
 }
@@ -170,6 +187,10 @@ const removeTag = (tag: string) => {
   const index = selectedTags.value.indexOf(tag)
   if (index > -1) {
     selectedTags.value.splice(index, 1)
+    // 如果正在看这个标签，就切换到 global-feed
+    if (activeTab.value === `tag-${tag}`) {
+      activeTab.value = 'global-feed'
+    }
   }
   currentPage.value = 1
   loadArticles()
@@ -231,5 +252,9 @@ onMounted(() => {
 
 .tag-list a:hover {
   opacity: 0.8;
+}
+
+.feed-content {
+  min-height: 400px;
 }
 </style>

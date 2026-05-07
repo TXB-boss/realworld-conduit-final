@@ -138,11 +138,11 @@ public class ArticleServiceImpl implements ArticleService {
                 queryParam.getOffset() != null ? queryParam.getOffset() / (queryParam.getLimit() != null ? queryParam.getLimit() : 20) : 0,
                 queryParam.getLimit() != null ? queryParam.getLimit() : 20
         );
-        
+
         Page<ArticleEntity> articlePage;
-        
+
         if (queryParam.getTags() != null && !queryParam.getTags().isEmpty()) {
-            articlePage = articleRepository.findByTags(queryParam.getTags(), pageable);
+            articlePage = articleRepository.findByTags(queryParam.getTags(), (long) queryParam.getTags().size(), pageable);
         } else if (queryParam.getAuthor() != null) {
             articlePage = articleRepository.findByAuthorUsername(queryParam.getAuthor(), pageable);
         } else if (queryParam.getFavorited() != null) {
