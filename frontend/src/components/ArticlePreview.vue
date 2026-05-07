@@ -35,7 +35,7 @@ const props = defineProps<{
   article: Article
 }>()
 
-const defaultAvatar = 'https://static.productionready.io/images/smiley-cyrus.jpg'
+const defaultAvatar = '/default-avatar.svg'
 
 const formatDate = (dateString: string) => {
   const date = new Date(dateString)

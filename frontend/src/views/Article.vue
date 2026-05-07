@@ -155,7 +155,7 @@ const userState = inject<any>('userState')!
 const isLoggedIn = userState.isLoggedIn
 const currentUser = userState.currentUser
 
-const defaultAvatar = 'https://static.productionready.io/images/smiley-cyrus.jpg'
+const defaultAvatar = '/default-avatar.svg'
 
 const canModify = computed(() => {
   return isLoggedIn.value && article.value?.author.username === currentUser.value?.username

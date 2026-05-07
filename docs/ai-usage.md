@@ -543,3 +543,28 @@ gradle-wrapper.jar通常被.gitignore忽略，后续注意提交wrapper文件到
 数据初始化脚本创建成功！现在可以通过npm run seed快速创建测试数据。测试文章涵盖了机器学习、深度学习、DevOps、云服务、安全等多个技术主题，有足够的数据来测试分页功能。遇到的问题：用户已存在时报错，已修复为先尝试注册，失败则改为登录
 
 ---
+
+## 第21条记录
+
+**类型**: feat
+
+**任务描述**:
+实现主页用户名旁始终显示头像，并使用自定义的default-avatar.svg作为默认头像：1.将default-avatar.svg复制到frontend/public目录；2.修改App.vue让头像始终显示，使用默认头像作为后备；3.更新ArticlePreview.vue、Profile.vue、Article.vue统一使用新的默认头像
+
+**实现思路**:
+首先将default-avatar.svg文件复制到frontend/public目录使其可以作为静态资源访问；然后修改App.vue移除条件渲染，让头像始终显示，当currentUser.image为空时使用默认头像；接着统一更新所有组件（ArticlePreview、Profile、Article）中的defaultAvatar常量，从外部CDN链接改为本地的/default-avatar.svg
+
+**AI参与情况**:
+使用Trae AI完成，核心工具：Read、Edit、RunCommand、TodoWrite；核心Prompt：主页名字旁边应该有一个头像显示位置，并且默认头像为default-avatar.svg
+
+**Prompt演化过程**:
+- 初始Prompt：主页名字旁边应该有一个头像显示位置。并且默认头像为 default-avatar.svg
+- 修改原因：用户直接明确提出需求，不需要修改Prompt
+
+**AI输出处理**:
+直接使用，完成了所有修改：1.复制default-avatar.svg到public目录；2.修改App.vue让头像始终显示；3.更新所有组件使用本地默认头像
+
+**问题与反思**:
+头像功能实现成功！现在无论用户是否上传了头像，导航栏用户名旁边都会显示头像，没有头像时显示自定义的default-avatar.svg。所有组件中的默认头像都统一为一个本地文件，不再依赖外部CDN，加载更稳定
+
+---
