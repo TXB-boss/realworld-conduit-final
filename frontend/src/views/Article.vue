@@ -27,6 +27,18 @@
             </button>
             &nbsp;
           </template>
+          <template v-else-if="authorProfile">
+            <button
+              class="btn btn-sm"
+              :class="authorProfile.following ? 'btn-secondary' : 'btn-outline-secondary'"
+              @click="toggleFollow"
+              :disabled="!isLoggedIn"
+            >
+              <i class="ion-plus-round"></i>
+              {{ authorProfile.following ? ' Unfollow' : ' Follow' }} {{ authorProfile.username }}
+            </button>
+            &nbsp;
+          </template>
           <button
             class="btn btn-sm"
             :class="article?.favorited ? 'btn-primary' : 'btn-outline-primary'"
@@ -45,6 +57,10 @@
       <div class="row article-content">
         <div class="col-md-12">
           <div v-if="article" v-html="article.body"></div>
+        </div>
+      </div>
+      <div class="row" style="margin-top: 2rem;">
+        <div class="col-md-12">
           <ul class="tag-list" v-if="article">
             <li
               class="tag-default tag-pill tag-outline"
@@ -141,7 +157,8 @@ import {
   addComment as addCommentApi,
   deleteComment as deleteCommentApi
 } from '@/api/article'
-import type { Article, Comment, User } from '@/api/types'
+import { getProfile, followUser, unfollowUser } from '@/api/profile'
+import type { Article, Comment, User, Profile } from '@/api/types'
 
 const router = useRouter()
 const route = useRoute()
@@ -149,6 +166,7 @@ const route = useRoute()
 const article = ref<Article | null>(null)
 const comments = ref<Comment[]>([])
 const commentBody = ref('')
+const authorProfile = ref<Profile | null>(null)
 
 const userState = inject<any>('userState')!
 
@@ -179,9 +197,35 @@ const loadArticle = async () => {
     const slug = route.params.slug as string
     const response = await getArticle(slug)
     article.value = response.article
+    await loadAuthorProfile(article.value.author.username)
   } catch (error) {
     console.error('Error loading article:', error)
     router.push('/')
+  }
+}
+
+const loadAuthorProfile = async (username: string) => {
+  try {
+    const response = await getProfile(username)
+    authorProfile.value = response.profile
+  } catch (error) {
+    console.error('Error loading author profile:', error)
+  }
+}
+
+const toggleFollow = async () => {
+  if (!authorProfile.value || !isLoggedIn.value) return
+
+  try {
+    let response
+    if (authorProfile.value.following) {
+      response = await unfollowUser(authorProfile.value.username)
+    } else {
+      response = await followUser(authorProfile.value.username)
+    }
+    authorProfile.value = response.profile
+  } catch (error) {
+    console.error('Error toggling follow:', error)
   }
 }
 
