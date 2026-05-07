@@ -2,7 +2,7 @@
   <div id="app">
     <nav class="navbar navbar-light">
       <div class="container">
-        <router-link class="navbar-brand" to="/" @click="handleBrandClick">conduit</router-link>
+        <router-link class="navbar-brand" to="/" @click="handleBrandClick">Conduit</router-link>
         <ul class="nav navbar-nav pull-xs-right">
           <li class="nav-item">
             <router-link class="nav-link" to="/">Home</router-link>
@@ -37,6 +37,19 @@
       </div>
     </nav>
     <router-view></router-view>
+    <footer class="footer">
+      <div class="container">
+        <span class="project-name">Conduit</span>
+        <span class="separator">·</span>
+        <span class="footer-info">©2026年</span>
+        <span class="separator">·</span>
+        <span class="footer-info">汤小波</span>
+        <span class="separator">·</span>
+        <span class="footer-info">23计科三班</span>
+        <span class="separator">·</span>
+        <span class="footer-info">Java Web项目实训</span>
+      </div>
+    </footer>
   </div>
 </template>
 
@@ -141,5 +154,36 @@ onMounted(async () => {
   margin-right: 5px;
   display: inline-block;
   vertical-align: middle;
+}
+
+.footer {
+  padding: 1rem 0;
+  text-align: center;
+  color: #999;
+  font-size: 0.875rem;
+  background: #fff;
+  border-top: 1px solid rgba(0,0,0,.1);
+}
+
+.footer .container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.footer .project-name {
+  font-weight: bold;
+  color: #5cb85c;
+  font-size: 1rem;
+}
+
+.footer .separator {
+  color: #ccc;
+}
+
+.footer .footer-info {
+  color: #999;
 }
 </style>
