@@ -50,6 +50,14 @@
                 v-model="password"
               />
             </fieldset>
+            <fieldset class="form-group">
+              <input
+                class="form-control form-control-lg"
+                type="password"
+                placeholder="Confirm New Password"
+                v-model="passwordConfirm"
+              />
+            </fieldset>
             <button class="btn btn-lg btn-primary pull-xs-right" :disabled="isLoading">
               {{ isLoading ? 'Updating...' : 'Update Settings' }}
             </button>
@@ -83,6 +91,7 @@ const username = ref('')
 const bio = ref('')
 const email = ref('')
 const password = ref('')
+const passwordConfirm = ref('')
 const isLoading = ref(false)
 const errors = ref<string[]>([])
 
@@ -104,6 +113,12 @@ const submit = async () => {
   errors.value = []
   
   try {
+    if (password.value && password.value !== passwordConfirm.value) {
+      errors.value = ['Passwords do not match']
+      isLoading.value = false
+      return
+    }
+    
     const updateData: any = {
       image: image.value || null,
       username: username.value,

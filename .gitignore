@@ -35,4 +35,3 @@ pnpm-lock.yaml
 # Spring Boot
 spring-boot-*.log
 backend/bin/
-*.css
