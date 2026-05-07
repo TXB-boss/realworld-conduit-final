@@ -1,0 +1,11 @@
+{
+  "name": "realworld-conduit",
+  "version": "1.0.0",
+  "description": "RealWorld Conduit App",
+  "scripts": {
+    "seed": "node seed-data.js"
+  },
+  "dependencies": {
+    "axios": "^1.6.0"
+  }
+}

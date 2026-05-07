@@ -68,12 +68,29 @@
             <ul class="pagination">
               <li
                 class="page-item"
-                v-for="page in totalPages"
-                :key="page"
-                :class="{ active: currentPage === page }"
+                :class="{ disabled: currentPage === 1 }"
               >
-                <a class="page-link" href="#" @click.prevent="setPage(page)">
+                <a class="page-link" href="#" @click.prevent="setPage(currentPage - 1)">
+                  ←
+                </a>
+              </li>
+              <li
+                v-for="(page, index) in displayPages"
+                :key="index"
+                class="page-item"
+                :class="{ active: page === currentPage, disabled: page === '...' }"
+              >
+                <a class="page-link" href="#" v-if="page !== '...'" @click.prevent="setPage(page)">
                   {{ page }}
+                </a>
+                <span class="page-link" v-else>...</span>
+              </li>
+              <li
+                class="page-item"
+                :class="{ disabled: currentPage === totalPages }"
+              >
+                <a class="page-link" href="#" @click.prevent="setPage(currentPage + 1)">
+                  →
                 </a>
               </li>
             </ul>
@@ -177,6 +194,43 @@ const toggleFollow = async () => {
 
 const totalPages = computed(() => {
   return Math.ceil(articlesCount.value / limit)
+})
+
+const displayPages = computed(() => {
+  const pages: (number | string)[] = []
+  const total = totalPages.value
+  const current = currentPage.value
+  const maxVisible = 5
+
+  if (total <= maxVisible + 2) {
+    for (let i = 1; i <= total; i++) {
+      pages.push(i)
+    }
+  } else {
+    if (current <= 4) {
+      for (let i = 1; i <= 5; i++) {
+        pages.push(i)
+      }
+      pages.push('...')
+      pages.push(total)
+    } else if (current >= total - 3) {
+      pages.push(1)
+      pages.push('...')
+      for (let i = total - 4; i <= total; i++) {
+        pages.push(i)
+      }
+    } else {
+      pages.push(1)
+      pages.push('...')
+      for (let i = current - 1; i <= current + 1; i++) {
+        pages.push(i)
+      }
+      pages.push('...')
+      pages.push(total)
+    }
+  }
+
+  return pages
 })
 
 onMounted(() => {
