@@ -20,7 +20,7 @@
             </li>
             <li class="nav-item">
               <router-link class="nav-link" :to="`/profile/${currentUser?.username}`">
-                <img :src="currentUser?.image || defaultAvatar" class="user-pic" alt="user" />
+                <img :src="getUserAvatar()" class="user-pic" alt="user" />
                 {{ currentUser?.username }}
               </router-link>
             </li>
@@ -64,6 +64,14 @@ const route = useRoute()
 
 const defaultAvatar = '/default-avatar.svg'
 
+const getUserAvatar = () => {
+  const image = currentUser.value?.image
+  if (!image || image.trim() === '' || image === '/default-avatar.svg') {
+    return defaultAvatar
+  }
+  return image
+}
+
 // 直接在 App.vue 中管理状态
 const currentUser = ref<User | null>(null)
 const isLoggedIn = ref(!!localStorage.getItem('token'))
@@ -91,9 +99,11 @@ provide('userState', {
     isLoggedIn.value = false
   },
   updateUser: (user: User) => {
+    console.log('updateUser called with:', user)
     localStorage.setItem('token', user.token)
     localStorage.setItem('user', JSON.stringify(user))
     currentUser.value = user
+    console.log('currentUser updated:', currentUser.value)
   }
 })
 

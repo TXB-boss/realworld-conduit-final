@@ -6,7 +6,7 @@
 
         <div class="article-meta">
           <router-link :to="`/profile/${article?.author.username}`">
-            <img :src="article?.author.image || defaultAvatar" />
+            <img :src="getUserAvatar(article?.author.image)" />
           </router-link>
           <div class="info">
             <router-link class="author" :to="`/profile/${article?.author.username}`">
@@ -90,7 +90,7 @@
             </div>
             <div class="card-footer">
               <img
-                :src="currentUser?.image || defaultAvatar"
+                :src="getUserAvatar(currentUser?.image)"
                 class="comment-author-img"
               />
               <button class="btn btn-sm btn-primary" type="submit">
@@ -110,7 +110,7 @@
                   class="comment-author"
                 >
                   <img
-                    :src="comment.author.image || defaultAvatar"
+                    :src="getUserAvatar(comment.author.image)"
                     class="comment-author-img"
                   />
                 </router-link>
@@ -122,7 +122,7 @@
                   {{ comment.author.username }}
                 </router-link>
                 <span class="date-posted">{{ formatDate(comment.createdAt) }}</span>
-                <button 
+                <button
                   v-if="isCurrentUserAuthor(comment)"
                   class="btn btn-sm btn-outline-danger pull-xs-right"
                   @click="deleteComment(comment.id)"
@@ -174,6 +174,13 @@ const isLoggedIn = userState.isLoggedIn
 const currentUser = userState.currentUser
 
 const defaultAvatar = '/default-avatar.svg'
+
+const getUserAvatar = (image: string | undefined | null) => {
+  if (!image || image.trim() === '' || image === '/default-avatar.svg') {
+    return defaultAvatar
+  }
+  return image
+}
 
 const canModify = computed(() => {
   return isLoggedIn.value && article.value?.author.username === currentUser.value?.username

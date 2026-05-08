@@ -74,7 +74,7 @@ public class ProfileServiceImpl implements ProfileService {
                 .profile(ProfileDto.Profile.builder()
                         .username(user.getUsername())
                         .bio(user.getBio())
-                        .image(user.getImage())
+                        .image(user.getImage() != null ? user.getImage() : "/default-avatar.svg")
                         .following(following)
                         .build())
                 .build();

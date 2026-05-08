@@ -4,7 +4,7 @@
       <div class="container">
         <div class="row">
           <div class="col-xs-12 col-md-10 offset-md-1">
-            <img :src="profile?.image || defaultAvatar" class="user-img" />
+            <img :src="getUserAvatar(profile?.image)" class="user-img" />
             <h4>{{ profile?.username }}</h4>
             <p>{{ profile?.bio }}</p>
             <template v-if="canModify">
@@ -127,6 +127,13 @@ const isLoggedIn = userState.isLoggedIn
 const currentUser = userState.currentUser
 
 const defaultAvatar = '/default-avatar.svg'
+
+const getUserAvatar = (image: string | undefined | null) => {
+  if (!image || image.trim() === '' || image === '/default-avatar.svg') {
+    return defaultAvatar
+  }
+  return image
+}
 
 const canModify = computed(() => {
   return isLoggedIn.value && profile.value?.username === currentUser.value?.username

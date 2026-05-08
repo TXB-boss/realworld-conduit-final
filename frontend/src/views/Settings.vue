@@ -103,6 +103,7 @@ onMounted(async () => {
     username.value = user.username
     bio.value = user.bio || ''
     email.value = user.email
+    console.log('Settings loaded user:', user)
   } catch (err) {
     console.error('Failed to load user:', err)
   }
@@ -120,21 +121,33 @@ const submit = async () => {
     }
     
     const updateData: any = {
-      image: image.value || null,
       username: username.value,
       bio: bio.value || null,
       email: email.value
+    }
+    
+    // 处理头像 - 只有当用户输入了非空值时才更新，否则设为 null
+    if (image.value && image.value.trim()) {
+      updateData.image = image.value.trim()
+    } else {
+      updateData.image = null
     }
     
     if (password.value) {
       updateData.password = password.value
     }
     
+    console.log('Updating user with data:', updateData)
+    
     const response = await updateUser({ user: updateData })
+    console.log('Update response:', response)
     
     userState.updateUser(response.user)
+    console.log('User state updated, currentUser:', response.user)
+    
     router.push('/')
   } catch (err: any) {
+    console.error('Update error:', err)
     if (err.response?.data?.errors) {
       const errorObj = err.response.data.errors
       errors.value = Object.keys(errorObj).flatMap(

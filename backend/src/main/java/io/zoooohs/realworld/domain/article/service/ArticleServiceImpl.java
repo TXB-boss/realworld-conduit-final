@@ -317,7 +317,7 @@ public class ArticleServiceImpl implements ArticleService {
                 .author(ArticleDto.Author.builder()
                         .username(article.getAuthor().getUsername())
                         .bio(article.getAuthor().getBio())
-                        .image(article.getAuthor().getImage())
+                        .image(article.getAuthor().getImage() != null ? article.getAuthor().getImage() : "/default-avatar.svg")
                         .following(following)
                         .build())
                 .build();
@@ -343,7 +343,7 @@ public class ArticleServiceImpl implements ArticleService {
                 .author(ArticleDto.Author.builder()
                         .username(comment.getAuthor().getUsername())
                         .bio(comment.getAuthor().getBio())
-                        .image(comment.getAuthor().getImage())
+                        .image(comment.getAuthor().getImage() != null ? comment.getAuthor().getImage() : "/default-avatar.svg")
                         .following(following)
                         .build())
                 .build();

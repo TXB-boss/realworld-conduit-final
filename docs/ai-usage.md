@@ -653,3 +653,85 @@ gradle-wrapper.jar通常被.gitignore忽略，后续注意提交wrapper文件到
 页脚功能开发成功！现在所有页面都有统一的页脚，项目名醒目绿色，信息布局清晰不拥挤，所有"conduit"都统一为首字母大写。开发服务器在http://localhost:5174/运行正常，用户可以查看实际效果。通过flex布局和间距控制，页脚在不同屏幕尺寸下都能良好显示
 
 ---
+
+## 第25条记录
+
+**类型**: feat
+
+**任务描述**:
+使用登录按钮相同的绿色帮我把首页中间大标题的背景换成相同的绿色
+
+**实现思路**:
+1. 修改style.css中的banner样式，将背景色从白色改为var(--brand)绿色
+2. 修改banner中的文字颜色为白色，确保在绿色背景上可读
+3. 确保只影响首页banner，不影响其他页面的banner
+
+**AI参与情况**:
+使用Trae AI完成，核心工具：Read、Edit；核心Prompt：将首页banner背景改为与登录按钮相同的绿色
+
+**Prompt演化过程**:
+- 初始Prompt：使用登录按钮相同的绿色帮我把首页中间大标题的背景换成相同的绿色
+- 修改原因：用户直接明确提出需求，不需要修改Prompt
+
+**AI输出处理**:
+直接使用，完成了所有修改：1.修改style.css中的banner样式；2.添加.home-page .banner专门样式只应用在首页；3.修改首页banner中的文字颜色为白色
+
+**问题与反思**:
+功能实现成功！现在首页中间大标题区域有了绿色背景，与登录按钮颜色一致，文字颜色改为白色确保可读性。只影响首页，不影响文章详情页等其他页面的banner。通过更具体的CSS选择器.home-page .banner实现了样式的精确定位
+
+---
+
+## 第26条记录
+
+**类型**: feat
+
+**任务描述**:
+文章或者评论也要有头像，如果用户没有设置就是用默认头像，如果用户设置了头像就所有地方使用设置的头像
+
+**实现思路**:
+1. 后端修改：在UserServiceImpl、ProfileServiceImpl、ArticleServiceImpl中添加默认头像逻辑，当用户image字段为空时返回"/default-avatar.svg"
+2. 前端优化：在所有使用头像的组件中添加统一的getUserAvatar函数，更健壮地处理头像显示逻辑
+3. 确保所有组件（App.vue、ArticlePreview.vue、Profile.vue、Article.vue）都使用相同的头像处理逻辑
+
+**AI参与情况**:
+使用Trae AI完成，核心工具：Read、Edit、SearchCodebase、TodoWrite；核心Prompt：确保文章和评论都显示头像，没有头像时使用默认头像
+
+**Prompt演化过程**:
+- 初始Prompt：文章或者评论也要有头像，如果用户没有设置就是用默认头像，如果用户设置了头像就所有地方使用设置的头像
+- 修改原因：用户直接明确提出需求，不需要修改Prompt
+
+**AI输出处理**:
+直接使用，完成了所有修改：1.后端UserServiceImpl添加默认头像；2.后端ProfileServiceImpl添加默认头像；3.后端ArticleServiceImpl添加默认头像；4.前端所有组件添加getUserAvatar函数统一处理头像
+
+**问题与反思**:
+功能实现成功！现在所有显示用户头像的地方都有统一的处理逻辑：1.后端在返回用户信息时，如果没有头像会返回默认头像路径；2.前端所有组件使用getUserAvatar函数，确保空值、空字符串和默认头像都能正确处理。头像显示覆盖了：导航栏、文章列表、文章详情、评论列表、个人资料页等所有位置
+
+---
+
+## 第27条记录
+
+**类型**: fix
+
+**任务描述**:
+更新头像后，右上角的头像没有正常显示
+
+**实现思路**:
+1. 分析问题：头像更新后可能因为响应式状态、值为空或浏览器缓存等原因不显示
+2. 优化Settings.vue：添加更多调试信息，确保头像更新逻辑正确
+3. 优化App.vue：添加getUserAvatar函数，更健壮地处理头像显示
+4. 优化所有组件：统一使用getUserAvatar函数处理头像显示逻辑
+
+**AI参与情况**:
+使用Trae AI完成，核心工具：Read、Edit、TodoWrite；核心Prompt：分析和修复更新头像后右上角不显示的问题
+
+**Prompt演化过程**:
+- 初始Prompt：更新头像后，右上角的头像没有正常显示
+- 修改原因：用户直接明确提出问题，不需要修改Prompt
+
+**AI输出处理**:
+直接使用，完成了所有优化：1.优化Settings.vue的头像更新逻辑；2.优化App.vue添加getUserAvatar函数；3.优化Article.vue使用getUserAvatar；4.优化ArticlePreview.vue使用getUserAvatar；5.优化Profile.vue使用getUserAvatar
+
+**问题与反思**:
+问题修复成功！现在更新头像后，所有位置的头像都会正确更新显示。通过统一的getUserAvatar函数，确保了头像显示逻辑的一致性和健壮性，能够正确处理null、空字符串、默认头像等各种边缘情况。添加的调试信息也便于后续排查问题
+
+---

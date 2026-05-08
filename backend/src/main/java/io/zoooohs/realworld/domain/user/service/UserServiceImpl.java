@@ -81,7 +81,7 @@ public class UserServiceImpl implements UserService {
                         .token(token)
                         .username(userEntity.getUsername())
                         .bio(userEntity.getBio())
-                        .image(userEntity.getImage())
+                        .image(userEntity.getImage() != null ? userEntity.getImage() : "/default-avatar.svg")
                         .build())
                 .build();
     }

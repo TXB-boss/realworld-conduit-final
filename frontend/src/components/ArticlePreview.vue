@@ -2,7 +2,7 @@
   <div class="article-preview">
     <div class="article-meta">
       <router-link :to="`/profile/${article.author.username}`">
-        <img :src="article.author.image || defaultAvatar" />
+        <img :src="getUserAvatar(article.author.image)" />
       </router-link>
       <div class="info">
         <router-link class="author" :to="`/profile/${article.author.username}`">
@@ -36,6 +36,13 @@ const props = defineProps<{
 }>()
 
 const defaultAvatar = '/default-avatar.svg'
+
+const getUserAvatar = (image: string | undefined | null) => {
+  if (!image || image.trim() === '' || image === '/default-avatar.svg') {
+    return defaultAvatar
+  }
+  return image
+}
 
 const formatDate = (dateString: string) => {
   const date = new Date(dateString)

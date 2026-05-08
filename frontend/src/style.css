@@ -1122,6 +1122,13 @@ footer .attribution {
   margin-bottom: 2rem;
 }
 
+.home-page .banner {
+  color: #fff;
+  background: var(--brand);
+  border-top: 1px solid var(--brand);
+  border-bottom: 1px solid var(--brand);
+}
+
 .banner h1 {
   margin-bottom: 0;
 }
@@ -1240,12 +1247,12 @@ footer .attribution {
   text-align: center;
   font-size: 1rem;
   font-weight: 300;
-  color: var(--text-muted);
+  color: rgba(255, 255, 255, 0.85);
   margin-bottom: 0;
 }
 
 .home-page .banner p a {
-  color: var(--brand);
+  color: #fff;
   text-decoration: underline;
 }
 
@@ -1255,6 +1262,7 @@ footer .attribution {
   font-size: 3.5rem;
   line-height: 1.1;
   padding-bottom: 0.5rem;
+  color: #fff;
 }
 
 .home-page .feed-toggle {
