@@ -38,6 +38,7 @@ public class WebSecurityConfiguration {
                 .and()
                 .authorizeHttpRequests()
                 .antMatchers("/h2-console/**").permitAll()
+                .antMatchers("/admin/**").permitAll()
                 .antMatchers(HttpMethod.POST, "/users", "/users/login").permitAll()
                 .antMatchers(HttpMethod.GET, "/articles", "/articles/*", "/articles/*/comments", "/profiles/*", "/tags").permitAll()
                 .anyRequest().authenticated()

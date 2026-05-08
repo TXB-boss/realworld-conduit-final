@@ -6,6 +6,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
@@ -45,4 +46,13 @@ public interface ArticleRepository extends JpaRepository<ArticleEntity, Long> {
     @EntityGraph(value = "Article.withAuthorAndTags", type = EntityGraph.EntityGraphType.LOAD)
     @Query("SELECT a FROM ArticleEntity a, FollowEntity f WHERE f.followee.id = a.author.id AND f.follower.id = :userId ORDER BY a.createdAt DESC")
     Page<ArticleEntity> findFeed(@Param("userId") Long userId, Pageable pageable);
+
+    int countByAuthorId(Long authorId);
+    List<ArticleEntity> findByAuthorId(Long authorId);
+    
+    @Modifying
+    @Query("DELETE FROM ArticleEntity a WHERE a.author.id = :authorId")
+    void deleteByAuthorId(@Param("authorId") Long authorId);
+    
+    <S extends ArticleEntity> List<S> saveAll(Iterable<S> entities);
 }

@@ -80,7 +80,12 @@
                 class="page-item"
                 :class="{ active: page === currentPage, disabled: page === '...' }"
               >
-                <a class="page-link" href="#" v-if="page !== '...'" @click.prevent="setPage(page)">
+                <a 
+                  class="page-link" 
+                  href="#" 
+                  v-if="page !== '...'" 
+                  @click.prevent="typeof page === 'number' && setPage(page)"
+                >
                   {{ page }}
                 </a>
                 <span class="page-link" v-else>...</span>

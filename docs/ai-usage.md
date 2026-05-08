@@ -735,3 +735,37 @@ gradle-wrapper.jar通常被.gitignore忽略，后续注意提交wrapper文件到
 问题修复成功！现在更新头像后，所有位置的头像都会正确更新显示。通过统一的getUserAvatar函数，确保了头像显示逻辑的一致性和健壮性，能够正确处理null、空字符串、默认头像等各种边缘情况。添加的调试信息也便于后续排查问题
 
 ---
+
+## 第28条记录
+
+**类型**: docs
+
+**任务描述**:
+完善架构文档和README，清理不需要的文件，调整目录结构符合要求格式
+
+**实现思路**:
+1. 完善docs/architecture.md：添加技术选型、模块划分、前后端交互、数据库表结构等内容
+2. 创建根目录README.md：包含项目介绍、技术栈、启动步骤、AI使用总结、文档索引
+3. 清理不需要的文件：删除.vscode、node_modules、Postman文件夹、seed-data.js等
+4. 调整目录结构：移动openapi.yml、project-analysis.md到docs/目录，确保符合要求格式
+5. 修复TypeScript错误：修复Profile.vue和Home.vue中的类型安全问题
+
+**AI参与情况**:
+使用Trae AI完成，核心工具：Read、Edit、Write、DeleteFile、TodoWrite、RunCommand；核心Prompt：完善文档+清理文件+调整目录结构+修复TypeScript错误
+
+**Prompt演化过程**:
+- 初始Prompt：完成最终收尾工作：1.完善docs/architecture.md；2.完善根目录README.md
+- 修改后Prompt：检查文件，看哪些文件系统没有使用到，需要删除的
+- 修改后Prompt：能在不影响系统功能的情况下对其这个吗（调整目录结构）
+- 修改后Prompt：docs/.postman/和docs/postman/不需要，然后seed-data.js是干什么的
+- 修改后Prompt：我已经有了隐藏工具批量创建账号，所以这个可以去掉了，并更新所有文档
+- 修改后Prompt：更新ai使用记录，然后按照git提交模板进行一次git提交
+- 修改原因：用户从完善文档开始，逐步提出了清理文件、调整目录结构、删除不需要的文件等一系列需求，最后要求更新AI使用记录并提交
+
+**AI输出处理**:
+直接使用，完成了所有工作：1.完善了architecture.md；2.创建了README.md；3.删除了.vscode、node_modules、Postman文件夹、seed-data.js等不需要的文件；4.调整了目录结构，移动文件到docs/；5.修复了TypeScript错误；6.更新了ai-usage.md
+
+**问题与反思**:
+所有工作完成成功！现在项目符合要求的目录结构：backend/、frontend/、docs/、README.md、.gitignore、.gitcommit_template。删除了所有不需要的文件，完善了所有文档，修复了TypeScript错误。项目现在可以正常提交，所有功能不受影响
+
+---
